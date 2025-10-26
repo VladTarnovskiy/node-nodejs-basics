@@ -1,6 +1,14 @@
+import { fork } from "child_process";
+import { dirname, join } from "path";
+import { fileURLToPath } from "url";
+
 const spawnChildProcess = async (args) => {
-  // Write your code here
+  const scriptPath = join(
+    dirname(fileURLToPath(import.meta.url)),
+    "files",
+    "script.js"
+  );
+  fork(scriptPath, args);
 };
 
-// Put your arguments in function call to test this functionality
-spawnChildProcess( /* [someArgument1, someArgument2, ...] */);
+spawnChildProcess(["R", "S", "S", "C", "H", "O", "O", "l"]);
